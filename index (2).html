@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0f14">
+<title>بابا وماما</title>
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="بابا وماما">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ SETUP ============ -->
+<section class="view" id="view-setup" hidden>
+  <div class="setup">
+    <div class="setup-brand">بابا وماما</div>
+    <h1>بيانات السيرفر</h1>
+    <p class="hint">بتتحفظ على الجهاز ده بس، ومش بتروح لأي حتة تانية غير سيرفرك.</p>
+
+    <div class="hosts" id="hosts"></div>
+
+    <label class="f">
+      <span>عنوان السيرفر</span>
+      <input id="fBase" type="url" inputmode="url" dir="ltr" autocomplete="off"
+             spellcheck="false" placeholder="http://example.com">
+    </label>
+    <label class="f">
+      <span>اليوزر</span>
+      <input id="fUser" dir="ltr" autocomplete="username" spellcheck="false">
+    </label>
+    <label class="f">
+      <span>الباسورد</span>
+      <input id="fPass" type="password" dir="ltr" autocomplete="current-password">
+    </label>
+
+    <button class="btn wide" id="testBtn">جرّب الاتصال</button>
+    <div class="msg" id="setupMsg" hidden></div>
+    <button class="btn ghost wide" id="saveBtn" hidden>احفظ وابدأ</button>
+    <button class="linkbtn" id="clearBtn" hidden>امسح البيانات من الجهاز</button>
+  </div>
+</section>
+
+<!-- ============ HOME ============ -->
+<section class="view" id="view-home" hidden>
+  <header class="topbar">
+    <div class="brandrow">
+      <div class="brand">بابا وماما</div>
+      <button class="gear" id="gear" aria-label="الإعدادات">⚙</button>
+    </div>
+    <div class="search">
+      <input id="q" type="search" inputmode="search" autocomplete="off"
+             placeholder="دوّر على مسلسل أو فيلم" aria-label="بحث">
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab is-on" data-tab="series">مسلسلات</button>
+      <button class="tab" data-tab="movies">أفلام</button>
+      <button class="tab" data-tab="live">قنوات</button>
+    </nav>
+  </header>
+
+  <main class="content">
+    <button class="resume" id="resume" hidden>
+      <span class="resume-l">كمّل من حيث ما وقفت</span>
+      <span class="resume-t" id="resumeTitle"></span>
+    </button>
+
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>مفيش حاجة بالاسم ده. جرّب كلمة تانية.</p>
+    <p class="loading" id="loading">بيتم التحميل…</p>
+    <p class="foot" id="foot"></p>
+  </main>
+</section>
+
+<!-- ============ SERIES ============ -->
+<section class="view" id="view-series" hidden>
+  <div class="sheet">
+    <div class="sheet-head">
+      <button class="back" id="seriesBack">‹ رجوع</button>
+    </div>
+    <div class="sheet-hero">
+      <img id="seriesPoster" alt="">
+      <div class="sheet-meta">
+        <h1 id="seriesTitle"></h1>
+        <p id="seriesPlot"></p>
+      </div>
+    </div>
+    <div class="eps" id="eps"></div>
+    <p class="loading" id="epsLoading">بيتم تحميل الحلقات…</p>
+  </div>
+</section>
+
+<!-- ============ PLAYER ============ -->
+<section class="view player" id="view-player" hidden>
+  <div class="p-top">
+    <button class="p-back" id="pBack">رجوع</button>
+    <div class="p-title" id="pTitle"></div>
+  </div>
+
+  <div class="p-stage" id="pStage">
+    <video id="video" playsinline webkit-playsinline controls preload="none"></video>
+    <div class="p-spin" id="pSpin" hidden><span></span></div>
+    <div class="p-err" id="pErr" hidden>
+      <div class="p-err-t" id="pErrT">الحلقة مش راضية تشتغل</div>
+      <div class="p-err-s" id="pErrS"></div>
+      <button class="btn" id="pRetry">جرّب تاني</button>
+    </div>
+    <div class="p-next" id="pNext" hidden>
+      <div class="p-next-t">الحلقة اللي بعدها</div>
+      <div class="p-next-n" id="pNextName"></div>
+      <button class="btn" id="pNextGo">شغّلها</button>
+      <button class="btn ghost" id="pNextStay">لا، خلاص</button>
+    </div>
+  </div>
+
+  <div class="p-bar">
+    <button class="btn ghost" id="pPrev">السابقة</button>
+    <button class="btn ghost" id="pFull">تكبير الشاشة</button>
+    <button class="btn ghost" id="pNextBtn">التالية</button>
+  </div>
+</section>
+
+<script src="hls.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
